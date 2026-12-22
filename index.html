@@ -737,100 +737,12 @@
       </div>
     </div>
 
-    <div class="gate" id="gate">
-      <input class="gate-input" id="gatePass" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="كلمة السر" aria-label="كلمة السر">
-      <button class="gate-btn" id="gateBtn" type="button" aria-label="افتح">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 6l-6 6 6 6"/></svg>
-      </button>
-    </div>
-    <p class="gate-msg" id="gateMsg"></p>
-
-    <div class="celebration" id="celebration">
-      <p class="wish" data-i18n="wish">عيد ميلاد نور عيني ❣️</p>
-      <p class="note" data-i18n="note">النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.</p>
-      <button class="letter-btn" id="letterBtn" type="button" data-i18n="letterBtn">أشطر بنوتة عرفت كلمة السر 🥳</button>
-    </div>
-  </header>
-
-  <figure class="hero-shot"><img src="hero-2.jpg" alt=""></figure>
-
-  <div class="letter" id="letter" role="dialog" aria-modal="true" aria-label="رسالة">
-    <div class="letter-card">
-      <button class="letter-x" id="letterX" type="button" aria-label="قفل">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-      <svg class="bow bow-top" aria-hidden="true"><use href="#bow"/></svg>
-      <p class="lead" data-i18n="l1">بحبك أوي، وأحلى أيام حياتي كانت معاكي.</p>
-      <p data-i18n="l2">يارب تفضلي جنبي وسندي طول العمر.</p>
-      <p data-i18n="l3">ويارب نتجوز بسرعة وأعيش معاكي.</p>
-      <p data-i18n="l4">كل سنة وأنتِ معايا يا أحلى حاجة حصلتلي</p>
-      <p data-i18n="l5">ولو رجع بيا الزمن تاني هختارك من أول مرة.</p>
-      <p data-i18n="l6">بحب ضحكتك، وبحبك حتى وأنتِ زعلانة مني.</p>
-      <p data-i18n="l7">ربنا يخليكي ليا وميحرمنيش منك.</p>
-      <p class="heart">❣️</p>
-      <p class="sign" data-i18n="sign">— عمر</p>
-    </div>
-  </div>
-
-  <section class="quiz-sec" id="game">
-    <p class="quiz-kicker" data-i18n="quizKicker">قبل الصور... تعرفيني قد إيه؟</p>
-    <div class="quiz-card" id="quizCard">
-      <div class="quiz-progress" id="quizProgress"></div>
-      <p class="quiz-q" id="quizQ"></p>
-      <div class="quiz-opts" id="quizOpts"></div>
-      <p class="quiz-fb" id="quizFb"></p>
-      <div class="quiz-end" id="quizEnd">
-        <p class="score" id="quizScore" dir="ltr"></p>
-        <p class="line" id="quizLine"></p>
-        <button class="quiz-btn" id="quizAlbum" type="button" data-i18n="seePhotos">شوف الصور</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"><span></span><b></b><span></span></div>
-
-  <section class="photos">
-    <p class="photos-head"><svg class="bow" aria-hidden="true"><use href="#bow"/></svg><span data-i18n="photosHead">صورنا</span></p>
-    <div id="album"></div>
-
-  </section>
 
 
-  <section class="film-cta">
-    <button class="film-btn" id="filmBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
-      <span data-i18n="filmBtn">فيه فيديو عملتهولك ❣️</span>
-    </button>
-    <p class="film-note" data-i18n="filmNote">دقيقة ونص، حكايتنا من أولها</p>
-  </section>
-
-  <div class="film" id="film" role="dialog" aria-modal="true" aria-label="فيديو">
-    <button class="film-x" id="filmX" type="button" aria-label="قفل">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="film-shell">
-      <video class="film-video" id="filmVideo" playsinline webkit-playsinline controls preload="none"
-             poster="mourin-poster.jpg" data-src="video.mp4" width="720" height="1280"></video>
-    </div>
-  </div>
-
-  <footer class="close">
-    <p class="sig" data-i18n="sign">— عمر</p>
-    <p class="date" data-i18n="date">١ يناير</p>
-  </footer>
-</main>
 <script>
 (function () {
-  /* ===== PASSWORD: change the word between the quotes on the next line ===== */
-  var PASS = '2592026';
-  /* ======================================================================== */
-
-  /* ===== PASSWORD ON/OFF =====
-     false = the page opens straight through, no password asked.
-     true  = ask for the password above before anything else.
-     The password itself stays in PASS, so flipping this back to true restores it. */
-  var ASK_PASSWORD = false;
-
+  var TARGET = Date.parse('2027-01-01T00:00:00+02:00'); // 1 January 2027, 00:00 Cairo
+  var PRIVATE = 'g-3c01343b.html';
   var LANG = 'ar';
   var T = {
     name:      { ar: 'مورين', en: 'Mourin' },
@@ -838,157 +750,9 @@
     today:     { ar: 'النهاردة', en: 'Today' },
     countLabel:{ ar: 'العدّاد بيخلص نص الليل', en: 'The clock runs out at midnight' },
     d: { ar: 'يوم', en: 'days' }, h: { ar: 'ساعة', en: 'hours' },
-    m: { ar: 'دقيقة', en: 'minutes' }, s: { ar: 'ثانية', en: 'seconds' },
-    gatePh: { ar: 'كلمة السر', en: 'Password' },
-    gateErr:{ ar: 'الكلمة مش مظبوطة، جرّبي تاني', en: 'That is not quite right - try again' },
-    wish: { ar: 'عيد ميلاد نور عيني ❣️', en: 'Happy birthday, light of my eyes' },
-    note: { ar: 'النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.',
-            en: "Today is yours - and I'm glad I get to be the first to wish you a happy birthday." },
-    letterBtn: { ar: 'أشطر بنوتة عرفت كلمة السر 🥳', en: 'The cleverest girl who cracked the password 🥳' },
-    photosHead: { ar: 'صورنا', en: 'Our photos' },
-    editNote: { ar: 'الصور اللي تضيفها هنا بتتحفظ على الجهاز ده بس', en: 'Photos you add here stay on this device only' },
-    clear: { ar: 'مسح', en: 'clear' },
-    sign: { ar: '— عمر', en: '— Omar' },
-    date: { ar: '١ يناير', en: 'January 1' },
-    l1: { ar: 'بحبك أوي، وأحلى أيام حياتي كانت معاكي.',
-          en: 'I love you so much, and my best days have all been with you.' },
-    l2: { ar: 'يارب تفضلي جنبي وسندي طول العمر.',
-          en: 'Stay beside me, my rock, for the rest of my life.' },
-    l3: { ar: 'ويارب نتجوز بسرعة وأعيش معاكي.',
-          en: 'And I hope we marry soon, and I get to build a life with you.' },
-    l4: { ar: 'كل سنة وأنتِ معايا يا أحلى حاجة حصلتلي',
-          en: "Here's to every year with you - the best thing that ever happened to me." },
-    l5: { ar: 'ولو رجع بيا الزمن تاني هختارك من أول مرة.',
-          en: 'If time rewound, I would pick you first, all over again.' },
-    l6: { ar: 'بحب ضحكتك، وبحبك حتى وأنتِ زعلانة مني.',
-          en: 'I love your laugh, and I love you even when you are upset with me.' },
-    l7: { ar: 'ربنا يخليكي ليا وميحرمنيش منك.',
-          en: 'God keep you with me, and never take you away from me.' },
-    quizKicker: { ar: 'قبل الصور... تعرفيني قد إيه؟', en: 'Before the photos - how well do you know me?' },
-    seePhotos: { ar: 'شوف الصور', en: 'Show me the photos' },
-    filmBtn: { ar: 'فيه فيديو عملتهولك ❣️', en: 'There is a video I made you ❣️' },
-    filmNote: { ar: 'دقيقة ونص، حكايتنا من أولها', en: '90 seconds, our story from the start' }
+    m: { ar: 'دقيقة', en: 'minutes' }, s: { ar: 'ثانية', en: 'seconds' }
   };
-
-  /* ============================================================
-     ALBUM - the categories, the photos and the line under each photo.
-     Group photos are numbers from the PHOTOS list below (1 = first).
-     CAPS holds the little line shown under each photo.
-     ============================================================ */
-  var ORDER = [1, 2, 4, 5, 7, 13, 3, 8, 6, 9, 11, 12];
-
-
-  var PHOTOS = ["photo-1 (3).jpg", "photo-2 (4).jpg", "photo-3 (4).jpg", "photo-4 (4).jpg", "photo-5 (4).jpg", "photo-6 (4).jpg", "photo-7 (4).jpg", "photo-8 (4).jpg", "photo-9 (4).jpg", "photo-10 (4).jpg", "photo-11 (4).jpg", "photo-12 (4).jpg", "hero (4).jpg"];
-
-  var CAPS = {
-    1: { ar: 'كنت مبسوط اوي اليوم ده ❣️', en: "I was so happy that day" },
-    2: { ar: 'تحفتي انتي والله❣️', en: "My masterpiece, honestly" },
-    3: { ar: 'كنتي عسولة ❣️', en: "You were so cute" },
-    4: { ar: 'بحب عبطنا ❣️', en: "I love our silliness" },
-    5: { ar: 'يروحي انا ❣️', en: "My soul" },
-    6: { ar: 'بحبك❣️', en: "I love you" },
-    7: { ar: 'يوم عسلية شبهك اعسلية❣️', en: "A honey-sweet day, as sweet as you" },
-    8: { ar: 'تحفة بليل❣️', en: "Gorgeous at night" },
-    9: { ar: 'بحبها اوي ❣️', en: "I love her so much" },
-    10:{ ar: 'اموت انا ❣️', en: "I am dying, honestly" },
-    11:{ ar: 'ام عيالي ❣️', en: "Mother of my kids" },
-    12:{ ar: 'حتي ب الشنب تحفة ❣️', en: "Gorgeous even with a moustache" },
-    13:{ ar: 'يوم تحفة❣️', en: "What a day" }
-  };
-
-
-  /* ============================================================ */
-
-  var MARK = '<span class="mark"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="0.9"><circle cx="20" cy="20" r="14"/><rect x="16.4" y="16.4" width="7.2" height="7.2" transform="rotate(45 20 20)"/></svg></span>';
-  var BOW = '<svg class="bow" aria-hidden="true"><use href="#bow"/></svg>';
-  var gameLang = function () {};
-
-  var frames = [];
-  var imgs = [];
-
-  function collect() {
-    frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
-    imgs = frames.map(function (f) { return f.querySelector('img'); });
-  }
-
-  function wireSliders() {
-    var host = document.getElementById('album');
-    if (!host) return;
-    Array.prototype.forEach.call(host.querySelectorAll('.group'), function (group) {
-      var slider = group.querySelector('.slider');
-      var dotBox = group.querySelector('.dots');
-      if (!slider || !dotBox) return;
-      var slides = slider.querySelectorAll('.slide');
-      var dots = dotBox.querySelectorAll('i');
-      function sync() {
-        var w = slides.length ? slides[0].getBoundingClientRect().width + 12 : 1;
-        var idx = Math.round(Math.abs(slider.scrollLeft) / w);
-        if (idx < 0) idx = 0;
-        if (idx > slides.length - 1) idx = slides.length - 1;
-        for (var i = 0; i < dots.length; i++) {
-          dots[i].className = (i === idx) ? 'on' : '';
-        }
-        for (var j = 0; j < slides.length; j++) {
-          if (j === idx) slides[j].classList.add('active');
-          else slides[j].classList.remove('active');
-        }
-      }
-      slider.addEventListener('scroll', sync, { passive: true });
-      Array.prototype.forEach.call(dots, function (dot, i) {
-        dot.addEventListener('click', function () {
-          if (slides[i]) slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        });
-      });
-      sync();
-    });
-  }
-
-  function buildAlbum() {
-    var host = document.getElementById('album');
-    if (!host) return;
-    var items = ORDER.filter(function (n) { return n >= 1 && n <= PHOTOS.length; });
-    var html = '<section class="group"><div class="slider" data-g="0">';
-    items.forEach(function (n) {
-      var cap = CAPS[n] || { ar: '', en: '' };
-      html += '<figure class="slide"><div class="frame">' + MARK + '<img data-photo="' + n + '" alt=""></div>'
-            + '<figcaption>' + cap[LANG] + '</figcaption></figure>';
-    });
-    html += '</div><div class="dots">';
-    for (var i = 0; i < items.length; i++) html += '<i' + (i === 0 ? ' class="on"' : '') + '></i>';
-    html += '</div></section>';
-    host.innerHTML = html;
-    collect();
-    wireSliders();
-  }
-
-  var KEY = 'mor-photos';
-  var local = [];
-  try { local = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { local = []; }
-
-  function setFrame(i, src) {
-    var img = imgs[i];
-    if (!img) return;
-    img.onload = function () {
-      img.classList.add('on');
-      frames[i].classList.add('gone');
-    };
-    img.onerror = function () {
-      img.classList.remove('on');
-      frames[i].classList.remove('gone');
-    };
-    img.src = src;
-  }
-
-  function paint() {
-    for (var i = 0; i < frames.length; i++) {
-      if (local[i]) setFrame(i, local[i]);
-      else setFrame(i, PHOTOS[i]);
-    }
-    var note = document.getElementById('editNote');
-    var clr = document.getElementById('clearPhotos');
-    if (note) note.classList.toggle('on', local.length > 0);
-    if (clr) clr.classList.toggle('on', local.length > 0);
-  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function applyLang(lang) {
     LANG = (lang === 'en') ? 'en' : 'ar';
@@ -1000,414 +764,57 @@
       var k = nodes[i].getAttribute('data-i18n');
       if (T[k]) nodes[i].textContent = T[k][LANG];
     }
-    var eyebrow = document.getElementById('eyebrow');
-    if (eyebrow && document.body.classList.contains('bday')) eyebrow.textContent = T.today[LANG];
-    var pass = document.getElementById('gatePass');
-    if (pass) { pass.setAttribute('placeholder', T.gatePh[LANG]); pass.setAttribute('aria-label', T.gatePh[LANG]); }
-    var btns = document.querySelectorAll('.lang-b');
-    for (var j = 0; j < btns.length; j++) {
-      btns[j].setAttribute('aria-pressed', btns[j].getAttribute('data-lang') === LANG ? 'true' : 'false');
+    var bs = document.querySelectorAll('.lang-b');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].setAttribute('aria-pressed', String(bs[j].getAttribute('data-lang') === LANG));
     }
-    buildAlbum();
-    paint();
-    var msg = document.getElementById('gateMsg');
-    if (msg && msg.classList.contains('on')) msg.textContent = T.gateErr[LANG];
-    gameLang();
+    if (el.eyebrow) el.eyebrow.textContent = T.eyebrow[LANG];
   }
 
-  buildAlbum();
-  paint();
-
-  /* ---- language switch ---- */
-  (function langSwitch(){
-    var box = document.getElementById('lang');
-    if (!box) return;
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.lang-b') : null;
-      if (b) applyLang(b.getAttribute('data-lang'));
-    });
-  })();
-
-  var TARGET = Date.parse('2027-01-01T00:00:00+02:00'); // midnight going into 1 January, Cairo
-
   var el = {
-    d: document.getElementById('u-d'),
-    h: document.getElementById('u-h'),
-    m: document.getElementById('u-m'),
-    s: document.getElementById('u-s'),
+    d: document.getElementById('u-d'), h: document.getElementById('u-h'),
+    m: document.getElementById('u-m'), s: document.getElementById('u-s'),
     eyebrow: document.getElementById('eyebrow')
   };
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var last = { d: null, h: null, m: null, s: null };
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-
-  function setUnit(node, key, value) {
-    var text = pad(value);
-    if (last[key] === text) return;
-    last[key] = text;
-    node.textContent = text;
-    if (!reduce) {
-      node.classList.remove('tick');
-      void node.offsetWidth;
-      node.classList.add('tick');
+  function setUnit(node, id, val) {
+    if (!node) return;
+    var txt = val < 10 ? '0' + val : String(val);
+    if (node.textContent !== txt) {
+      node.textContent = txt;
+      if (!reduce) { node.classList.remove('tick'); void node.offsetWidth; node.classList.add('tick'); }
     }
   }
 
-  function celebrate() {
-    if (document.body.classList.contains('bday')) return;
-    document.body.classList.remove('locked');
-    document.body.classList.add('bday');
-    if (el.eyebrow) el.eyebrow.textContent = T.today[LANG];
-    if (!reduce) startConfetti();
+  var opened = false;
+  function unlock() {
+    if (opened) return;
+    opened = true;
+    location.replace(PRIVATE);
   }
 
   function tick() {
-    var now = Date.now();
-    var diff = TARGET - now;
-    if (diff <= 0) { celebrate(); return true; }
-    var s = Math.floor(diff / 1000);
-    setUnit(el.d, 'd', Math.floor(s / 86400));
-    setUnit(el.h, 'h', Math.floor((s % 86400) / 3600));
-    setUnit(el.m, 'm', Math.floor((s % 3600) / 60));
-    setUnit(el.s, 's', s % 60);
+    var diff = TARGET - Date.now();
+    if (diff <= 0) { unlock(); return true; }
+    var t = Math.floor(diff / 1000);
+    setUnit(el.d, 'd', Math.floor(t / 86400));
+    setUnit(el.h, 'h', Math.floor((t % 86400) / 3600));
+    setUnit(el.m, 'm', Math.floor((t % 3600) / 60));
+    setUnit(el.s, 's', t % 60);
     return false;
   }
 
-  if (!tick()) {
-    var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 1000);
+  if (!tick()) { var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 1000); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.fb'), function (n) {
+    n.innerHTML = '<svg aria-hidden="true"><use href="#bow"/></svg>';
+  });
+
+  var bs = document.querySelectorAll('.lang-b');
+  for (var i = 0; i < bs.length; i++) {
+    bs[i].addEventListener('click', function () { applyLang(this.getAttribute('data-lang')); });
   }
-
-  /* ---- password unlock ---- */
-  (function gate(){
-    var box = document.getElementById('gate');
-    var input = document.getElementById('gatePass');
-    var msg = document.getElementById('gateMsg');
-    if (!box || !input) return;
-    if (!ASK_PASSWORD) return; /* no password field: the countdown unlocks the page by itself */
-    function attempt() {
-      var v = (input.value || '').trim().toLowerCase();
-      if (v && v === String(PASS).trim().toLowerCase()) {
-        msg.textContent = '';
-        msg.classList.remove('on');
-        celebrate();
-        return;
-      }
-      box.classList.remove('shake');
-      void box.offsetWidth;
-      box.classList.add('shake');
-      msg.textContent = v ? T.gateErr[LANG] : '';
-      msg.classList.toggle('on', !!v);
-    }
-    document.getElementById('gateBtn').addEventListener('click', attempt);
-    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
-  })();
-
-  /* ---- letter overlay ---- */
-  (function letter(){
-    var btn = document.getElementById('letterBtn');
-    var box = document.getElementById('letter');
-    if (!btn || !box) return;
-    function open() {
-      document.body.classList.add('letter-open');
-      box.scrollTop = 0;
-      var card = box.querySelector('.letter-card');
-      if (card) card.scrollTop = 0;
-    }
-    function close() {
-      document.body.classList.remove('letter-open');
-      document.body.classList.add('game');
-      var g = document.getElementById('game');
-      if (g && g.scrollIntoView) g.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-    btn.addEventListener('click', open);
-    document.getElementById('letterX').addEventListener('click', close);
-    box.addEventListener('click', function (e) { if (e.target === box) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  })();
-
-  /* ---- owner edit panel: edits travel in the link itself ---- */
-  var DEFAULT_T = {}, DEFAULT_CAPS = {};
-  (function snap(){
-    Object.keys(T).forEach(function (k) { DEFAULT_T[k] = { ar: T[k].ar, en: T[k].en }; });
-    Object.keys(CAPS).forEach(function (k) { DEFAULT_CAPS[k] = { ar: CAPS[k].ar, en: CAPS[k].en }; });
-  })();
-
-  function b64enc(str) {
-    var bytes = new TextEncoder().encode(str), bin = '';
-    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  }
-  function b64dec(str) {
-    var s2 = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (s2.length % 4) s2 += '=';
-    var bin = atob(s2), bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-
-  function applyPayload(obj) {
-    if (!obj) return;
-    if (obj.t) Object.keys(obj.t).forEach(function (k) {
-      T[k] = T[k] || { ar: '', en: '' };
-      Object.keys(obj.t[k]).forEach(function (l) { if (l === 'ar' || l === 'en') T[k][l] = String(obj.t[k][l]); });
-    });
-    if (obj.cap) Object.keys(obj.cap).forEach(function (k) {
-      CAPS[k] = CAPS[k] || { ar: '', en: '' };
-      Object.keys(obj.cap[k]).forEach(function (l) { if (l === 'ar' || l === 'en') CAPS[k][l] = String(obj.cap[k][l]); });
-    });
-  }
-
-  /* edits carried by the link, applied before the first paint */
-  (function fromHash(){
-    var m = (location.hash || '').match(/[#&]e=([^&]+)/);
-    if (!m) return;
-    try { applyPayload(JSON.parse(b64dec(m[1]))); } catch (e) {}
-  })();
-
-  /* ---- little quiz: how well does she know him ---- */
-  (function quiz(){
-    var card = document.getElementById('quizCard');
-    if (!card) return;
-    var qEl = document.getElementById('quizQ');
-    var optsEl = document.getElementById('quizOpts');
-    var fbEl = document.getElementById('quizFb');
-    var progEl = document.getElementById('quizProgress');
-    var scoreEl = document.getElementById('quizScore');
-    var lineEl = document.getElementById('quizLine');
-
-    var QUIZ = [
-      { ar: 'أكله المفضل إيه؟', en: 'What is his favourite food?',
-        opts: [{ ar: 'المكرونة والبشاميل والمحشي', en: 'Pasta, bechamel and mahshi' },
-               { ar: 'بيتزا', en: 'Pizza' },
-               { ar: 'سوشي', en: 'Sushi' },
-               { ar: 'برجر', en: 'Burgers' }], a: 0 },
-      { ar: 'لونه المفضل؟', en: 'His favourite colour?',
-        opts: [{ ar: 'أزرق', en: 'Blue' },
-               { ar: 'أسود', en: 'Black' },
-               { ar: 'أحمر', en: 'Red' },
-               { ar: 'أبيض', en: 'White' }], a: 1 },
-      { ar: 'مطعمه المفضل في إسكندرية؟', en: 'His favourite restaurant in Alexandria?',
-        opts: [{ ar: 'قدورة', en: 'Gadoura' },
-               { ar: 'أبو شقرة', en: 'Abou Shakra' },
-               { ar: 'الست عزيزة', en: 'El Set Aziza' },
-               { ar: 'البرنس', en: 'El Prince' }], a: 2 },
-      { ar: 'مكان بيحب يروحه؟', en: 'A place he loves going to?',
-        opts: [{ ar: 'سان ستيفانو', en: 'San Stefano' },
-               { ar: 'المنتزه', en: 'El Montazah' },
-               { ar: 'مكتبة إسكندرية', en: 'The Library' },
-               { ar: 'محطة الرمل', en: 'Mahatet El Raml' }], a: 3 },
-      { ar: 'فريقه؟', en: 'His team?',
-        opts: [{ ar: 'الزمالك', en: 'Zamalek' },
-               { ar: 'الأهلي', en: 'Ahly' },
-               { ar: 'الإسماعيلي', en: 'Ismaily' },
-               { ar: 'المصري', en: 'Masry' }], a: 1 }
-    ];
-
-    var RIGHT = { ar: ['أيوه! عرفاها ❤️', 'صح، برافو عليكي ❤️'],
-                  en: ['Yes! You know it ❤️', 'Right - well played ❤️'] };
-    var WRONG = { ar: ['مش هي، جرّبي تاني', 'قريبة... بس لأ، تاني'],
-                  en: ['Not that one - try again', 'Close... but no, once more'] };
-    var LINES = [
-      { min: 5, ar: 'عارفاني كويس والله ❤️', en: 'You know me too well ❤️' },
-      { min: 3, ar: 'مش بطالة، عرفتي معظمهم', en: 'Not bad at all - you got most of them' },
-      { min: 0, ar: 'المهم إنك عرفتي في الآخر، وأنا هفضل أحكيلك عن نفسي',
-                 en: 'What matters is you got there in the end - and I will keep telling you about me' }
-    ];
-
-    var qi = 0, firstTry = 0, missed = false, done = false, wrong = {};
-
-    function lineFor(n) {
-      for (var i = 0; i < LINES.length; i++) { if (n >= LINES[i].min) return LINES[i][LANG]; }
-      return LINES[LINES.length - 1][LANG];
-    }
-
-    function render() {
-      card.classList.toggle('done', done);
-      if (done) {
-        scoreEl.textContent = firstTry + ' / ' + QUIZ.length;
-        lineEl.textContent = lineFor(firstTry);
-        return;
-      }
-      var q = QUIZ[qi];
-      var p = '';
-      for (var i = 0; i < QUIZ.length; i++) {
-        p += '<i class="' + (i < qi ? 'done' : (i === qi ? 'now' : '')) + '"></i>';
-      }
-      progEl.innerHTML = p;
-      qEl.textContent = q[LANG] || q.ar;
-      fbEl.textContent = '';
-      fbEl.className = 'quiz-fb';
-      optsEl.innerHTML = '';
-      var tried = wrong[qi] || [];
-      q.opts.forEach(function (o, idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'quiz-opt';
-        b.textContent = o[LANG] || o.ar;
-        if (tried.indexOf(idx) > -1) { b.classList.add('wrong'); b.disabled = true; }
-        b.addEventListener('click', function () { pick(idx, b); });
-        optsEl.appendChild(b);
-      });
-    }
-
-    function pick(idx, btn) {
-      if (done) return;
-      var q = QUIZ[qi];
-      if (idx === q.a) {
-        btn.classList.add('right');
-        var kids = optsEl.querySelectorAll('.quiz-opt');
-        for (var i = 0; i < kids.length; i++) kids[i].disabled = true;
-        if (!missed) firstTry++;
-        fbEl.textContent = RIGHT[LANG][qi % RIGHT[LANG].length];
-        fbEl.className = 'quiz-fb';
-        setTimeout(function () {
-          qi++;
-          missed = false;
-          if (qi >= QUIZ.length) done = true;
-          render();
-          if (done && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 900);
-      } else {
-        missed = true;
-        wrong[qi] = wrong[qi] || [];
-        wrong[qi].push(idx);
-        btn.classList.add('wrong');
-        btn.disabled = true;
-        fbEl.textContent = WRONG[LANG][idx % WRONG[LANG].length];
-        fbEl.className = 'quiz-fb soft';
-      }
-    }
-
-    function toAlbum() {
-      document.body.classList.remove('game');
-      document.body.classList.add('album');
-      var p = document.querySelector('.photos');
-      if (p && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    gameLang = function () { render(); };
-
-    var albumBtn = document.getElementById('quizAlbum');
-    if (albumBtn) albumBtn.addEventListener('click', toAlbum);
-
-    render();
-  })();
-
-  /* ---- drifting bows, hearts & sparkles ---- */
-  (function decor(){
-    Array.prototype.forEach.call(document.querySelectorAll('.fb'), function (el) {
-      el.innerHTML = '<svg aria-hidden="true"><use href="#bow"/></svg>';
-    });
-    if (reduce) return;
-    var layer = document.getElementById('float');
-    if (!layer) return;
-    var glyphs = ['\u2665','\u2665','\u2726','\u2665','\u2727'];
-    var tints = ['rgba(226,58,111,.45)','rgba(255,143,180,.62)','rgba(255,255,255,.75)','rgba(194,30,86,.34)'];
-    for (var i = 0; i < 18; i++) {
-      var b = document.createElement('b');
-      b.textContent = glyphs[i % glyphs.length];
-      b.style.fontSize = (9 + Math.random() * 14).toFixed(1) + 'px';
-      b.style.left = (Math.random() * 100).toFixed(1) + '%';
-      b.style.color = tints[i % tints.length];
-      b.style.animationDuration = (17 + Math.random() * 17).toFixed(1) + 's';
-      b.style.animationDelay = (-Math.random() * 30).toFixed(1) + 's';
-      b.style.setProperty('--dx', (Math.random() * 140 - 70).toFixed(0) + 'px');
-      b.style.setProperty('--rot', (Math.random() * 70 - 35).toFixed(0) + 'deg');
-      b.style.filter = 'drop-shadow(0 0 6px rgba(226,58,111,.22))';
-      layer.appendChild(b);
-    }
-  })();
-
-  /* ---- soft confetti ---- */
-  function startConfetti() {
-    var canvas = document.getElementById('confetti');
-    var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W, H;
-    function size() {
-      W = window.innerWidth; H = window.innerHeight;
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    size();
-    window.addEventListener('resize', size);
-
-    var colors = ['#FF9DBF', '#E23A6F', '#FFD3E3', '#FFC79E', '#C21E56'];
-    var parts = [];
-    var count = window.innerWidth < 520 ? 80 : 120;
-
-    function make(initial) {
-      return {
-        x: Math.random() * W,
-        y: initial ? Math.random() * H : -20 - Math.random() * 60,
-        w: 2.4 + Math.random() * 4,
-        h: 2.4 + Math.random() * 4,
-        vy: 0.25 + Math.random() * 0.75,
-        vx: (Math.random() - 0.5) * 0.35,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.02,
-        c: colors[(Math.random() * colors.length) | 0],
-        a: 0.3 + Math.random() * 0.45,
-        round: Math.random() > 0.45,
-        ph: Math.random() * Math.PI * 2
-      };
-    }
-    for (var i = 0; i < count; i++) parts.push(make(true));
-
-    function frame(t) {
-      ctx.clearRect(0, 0, W, H);
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        p.y += p.vy;
-        p.x += p.vx + Math.sin((t / 2600) + p.ph) * 0.28;
-        p.rot += p.vr;
-        if (p.y > H + 24) { parts[i] = make(false); continue; }
-        ctx.save();
-        ctx.globalAlpha = p.a;
-        ctx.fillStyle = p.c;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        if (p.round) {
-          ctx.beginPath();
-          ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        }
-        ctx.restore();
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-})();
-</script>
-<script>
-/* ---- the video: its own button, opens a player over the page ---- */
-(function () {
-  var btn = document.getElementById('filmBtn');
-  var box = document.getElementById('film');
-  var x = document.getElementById('filmX');
-  var v = document.getElementById('filmVideo');
-  if (!btn || !box || !x || !v) return;
-  function open() {
-    var src = v.getAttribute('data-src');
-    if (src && !v.getAttribute('src')) v.setAttribute('src', src);
-    document.body.classList.add('film-open');
-    var pr = v.play();
-    if (pr && pr.catch) pr.catch(function () {});
-  }
-  function close() {
-    document.body.classList.remove('film-open');
-    try { v.pause(); } catch (e) {}
-  }
-  btn.addEventListener('click', open);
-  x.addEventListener('click', close);
-  box.addEventListener('click', function (e) { if (e.target === box) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  applyLang(LANG);
 })();
 </script>
 </body>
