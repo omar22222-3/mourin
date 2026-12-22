@@ -634,6 +634,50 @@
     .hero{padding:76px 0 52px}
     .slider{gap:16px}
   }
+
+  /* ---------- video button + player ---------- */
+  body:not(.album) .film-cta{display:none}
+  body.album .film-cta{animation:reveal 1.1s cubic-bezier(.16,.84,.3,1) .22s both}
+  body.locked .film-cta,body.locked .film{display:none !important}
+  .film-cta{padding:4px 0 34px;text-align:center}
+  .film-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 26px;border:0;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-weight:500;
+    font-size:clamp(.95rem,4.2vw,1.04rem);line-height:1.5;
+    color:#5A1030;
+    background:linear-gradient(160deg,#FFDCE8,#FFA6C4 55%,#FF86AE);
+    box-shadow:0 20px 38px -24px rgba(226,58,111,.95), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .film-btn:active{transform:scale(.975)}
+  .film-btn:focus-visible{outline:2px solid rgba(226,58,111,.6);outline-offset:3px}
+  .film-btn svg{width:16px;height:16px;flex:0 0 auto;opacity:.88}
+  .film-note{
+    margin:12px 0 0;font-family:var(--sans);font-size:.78rem;letter-spacing:.02em;
+    color:rgba(58,14,34,.48);
+  }
+  .film{
+    position:fixed;inset:0;z-index:9;display:none;padding:16px;
+    background:rgba(38,6,20,.84);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  body.film-open .film{display:flex;align-items:center;justify-content:center;animation:fadeIn .35s ease both}
+  .film-shell{width:100%;max-width:420px;display:flex;align-items:center;justify-content:center}
+  .film-video{
+    width:100%;max-width:calc(84vh * 9 / 16);aspect-ratio:9/16;display:block;
+    border-radius:22px;background:#12040C;object-fit:contain;
+    box-shadow:0 44px 90px -44px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.14);
+    animation:cardIn .6s cubic-bezier(.16,.84,.3,1) both;
+  }
+  .film-x{
+    position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;border:0;
+    display:grid;place-items:center;cursor:pointer;z-index:2;
+    background:rgba(255,255,255,.94);color:#8A2244;
+    box-shadow:0 10px 24px -12px rgba(0,0,0,.55);
+  }
+  html[dir="ltr"] .film-x{left:auto;right:14px}
+  .film-x svg{width:15px;height:15px}
 </style>
 </head>
 <body class="locked">
@@ -750,6 +794,25 @@
 
   </section>
 
+
+  <section class="film-cta">
+    <button class="film-btn" id="filmBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+      <span data-i18n="filmBtn">فيه فيديو عملتهولك ❣️</span>
+    </button>
+    <p class="film-note" data-i18n="filmNote">دقيقة ونص، حكايتنا من أولها</p>
+  </section>
+
+  <div class="film" id="film" role="dialog" aria-modal="true" aria-label="فيديو">
+    <button class="film-x" id="filmX" type="button" aria-label="قفل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="film-shell">
+      <video class="film-video" id="filmVideo" playsinline webkit-playsinline controls preload="none"
+             poster="mourin-poster.jpg" data-src="mourin.mp4" width="720" height="1280"></video>
+    </div>
+  </div>
+
   <footer class="close">
     <p class="sig" data-i18n="sign">— عمر</p>
     <p class="date" data-i18n="date">١ يناير</p>
@@ -795,7 +858,9 @@
     l7: { ar: 'ربنا يخليكي ليا وميحرمنيش منك.',
           en: 'God keep you with me, and never take you away from me.' },
     quizKicker: { ar: 'قبل الصور... تعرفيني قد إيه؟', en: 'Before the photos - how well do you know me?' },
-    seePhotos: { ar: 'شوف الصور', en: 'Show me the photos' }
+    seePhotos: { ar: 'شوف الصور', en: 'Show me the photos' },
+    filmBtn: { ar: 'فيه فيديو عملتهولك ❣️', en: 'There is a video I made you ❣️' },
+    filmNote: { ar: 'دقيقة ونص، حكايتنا من أولها', en: '90 seconds, our story from the start' }
   };
 
   /* ============================================================
@@ -1310,6 +1375,31 @@
     }
     requestAnimationFrame(frame);
   }
+})();
+</script>
+<script>
+/* ---- the video: its own button, opens a player over the page ---- */
+(function () {
+  var btn = document.getElementById('filmBtn');
+  var box = document.getElementById('film');
+  var x = document.getElementById('filmX');
+  var v = document.getElementById('filmVideo');
+  if (!btn || !box || !x || !v) return;
+  function open() {
+    var src = v.getAttribute('data-src');
+    if (src && !v.getAttribute('src')) v.setAttribute('src', src);
+    document.body.classList.add('film-open');
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  function close() {
+    document.body.classList.remove('film-open');
+    try { v.pause(); } catch (e) {}
+  }
+  btn.addEventListener('click', open);
+  x.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 </body>
