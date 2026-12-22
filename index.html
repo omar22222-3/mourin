@@ -747,7 +747,7 @@
     <div class="celebration" id="celebration">
       <p class="wish" data-i18n="wish">عيد ميلاد نور عيني ❣️</p>
       <p class="note" data-i18n="note">النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.</p>
-      <button class="letter-btn" id="letterBtn" type="button" data-i18n="letterBtn">أشطر بنوتة عرفت كلمة السر 🥳</button>
+      <button class="letter-btn" id="letterBtn" type="button" data-i18n="letterBtn">افتحي الرسالة ❤️</button>
     </div>
   </header>
 
@@ -824,6 +824,12 @@
   var PASS = '2592026';
   /* ======================================================================== */
 
+  /* ===== PASSWORD ON/OFF =====
+     false = the page opens straight through, no password asked.
+     true  = ask for the password above before anything else.
+     The password itself stays in PASS, so flipping this back to true restores it. */
+  var ASK_PASSWORD = false;
+
   var LANG = 'ar';
   var T = {
     name:      { ar: 'مورين', en: 'Mourin' },
@@ -837,7 +843,7 @@
     wish: { ar: 'عيد ميلاد نور عيني ❣️', en: 'Happy birthday, light of my eyes' },
     note: { ar: 'النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.',
             en: "Today is yours - and I'm glad I get to be the first to wish you a happy birthday." },
-    letterBtn: { ar: 'أشطر بنوتة عرفت كلمة السر 🥳', en: 'The cleverest girl who cracked the password 🥳' },
+    letterBtn: { ar: 'افتحي الرسالة ❤️', en: 'Open the letter ❤️' },
     photosHead: { ar: 'صورنا', en: 'Our photos' },
     editNote: { ar: 'الصور اللي تضيفها هنا بتتحفظ على الجهاز ده بس', en: 'Photos you add here stay on this device only' },
     clear: { ar: 'مسح', en: 'clear' },
@@ -1078,6 +1084,7 @@
     var input = document.getElementById('gatePass');
     var msg = document.getElementById('gateMsg');
     if (!box || !input) return;
+    if (!ASK_PASSWORD) { celebrate(); return; }
     function attempt() {
       var v = (input.value || '').trim().toLowerCase();
       if (v && v === String(PASS).trim().toLowerCase()) {
