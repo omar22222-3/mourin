@@ -247,6 +247,9 @@
   }
   .lang-b:focus-visible{outline:2px solid rgba(255,180,205,.7);outline-offset:2px}
   html[dir="ltr"] .letter-x{left:auto;right:12px}
+  html[dir="ltr"] .name{
+    font-size:clamp(2.9rem,14.5vw,5.6rem);letter-spacing:-.025em;line-height:1;
+  }
 
   /* ---------- letter button ---------- */
   .letter-btn{
@@ -423,7 +426,7 @@
 <main>
   <header class="hero">
     <p class="eyebrow" id="eyebrow" data-i18n="eyebrow">باقي على عيد ميلادك</p>
-    <h1 class="name">مورين</h1>
+    <h1 class="name" data-i18n="name">مورين</h1>
     <div class="rule"><span></span><b></b><span></span></div>
 
     <div class="count-wrap" id="countWrap">
@@ -498,6 +501,7 @@
 
   var LANG = 'ar';
   var T = {
+    name:      { ar: 'مورين', en: 'Mourin' },
     eyebrow:   { ar: 'باقي على عيد ميلادك', en: 'Counting down to your birthday' },
     countLabel:{ ar: 'العدّاد بيخلص نص الليل', en: 'The clock runs out at midnight' },
     d: { ar: 'يوم', en: 'days' }, h: { ar: 'ساعة', en: 'hours' },
