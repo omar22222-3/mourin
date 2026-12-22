@@ -1092,6 +1092,18 @@
       return LAB[LANG][k] || k;
     }
 
+    function preview(src, key, val) {
+      if (src === 'CAPS') {
+        var img = document.querySelector('img[data-photo="' + key + '"]');
+        var fig = img ? img.closest('.slide') : null;
+        var cap = fig ? fig.querySelector('figcaption') : null;
+        if (cap) cap.textContent = val;
+        return;
+      }
+      var nodes = document.querySelectorAll('[data-i18n="' + key + '"]');
+      for (var i = 0; i < nodes.length; i++) nodes[i].textContent = val;
+    }
+
     function build() {
       var html = '';
       FIELDS.forEach(function (group) {
@@ -1105,8 +1117,9 @@
       rows.innerHTML = html;
       Array.prototype.forEach.call(rows.querySelectorAll('textarea'), function (ta) {
         ta.addEventListener('input', function () {
-          setVal(ta.getAttribute('data-src'), ta.getAttribute('data-key'), ta.value);
-          applyLang(LANG);
+          var src = ta.getAttribute('data-src'), key = ta.getAttribute('data-key');
+          setVal(src, key, ta.value);
+          preview(src, key, ta.value);
           syncURL();
           note.textContent = '';
         });
