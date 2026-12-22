@@ -113,22 +113,28 @@
   .count-label{
     font-size:.8rem;letter-spacing:.12em;color:var(--cream-dim);margin:0 0 16px;
   }
-  .count{display:flex;justify-content:center;align-items:flex-start;gap:6px}
-  .unit{flex:1 1 0;max-width:96px;display:flex;flex-direction:column;align-items:center}
+  .count{display:flex;justify-content:center;align-items:stretch;gap:9px}
+  .unit{
+    flex:1 1 0;max-width:104px;min-width:0;aspect-ratio:1/1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:16px;padding:4px 2px 2px;
+    background:linear-gradient(168deg,rgba(255,255,255,.055),rgba(255,78,134,.045) 60%,rgba(255,255,255,.015));
+    box-shadow:inset 0 0 0 1px rgba(255,120,160,.20), 0 14px 34px -24px rgba(255,78,134,.85);
+    backdrop-filter:blur(2px);
+  }
   .num{
     font-family:var(--serif);font-weight:700;
-    font-size:clamp(2.1rem,10.5vw,3.1rem);
-    line-height:1.15;color:var(--cream);
+    font-size:clamp(1.75rem,8.4vw,2.5rem);
+    line-height:1.05;color:#FFF3F7;
     font-variant-numeric:tabular-nums;
-    display:block;
+    display:block;letter-spacing:-.01em;
   }
   .num.tick{animation:tick .5s cubic-bezier(.2,.7,.2,1)}
   @keyframes tick{0%{opacity:.15;transform:translateY(-6px)}100%{opacity:1;transform:none}}
   .lbl{
-    font-size:.66rem;letter-spacing:.2em;color:var(--cream-faint);
-    margin-top:6px;font-weight:400;
+    font-size:.58rem;letter-spacing:.16em;color:rgba(255,190,210,.62);
+    margin-top:7px;font-weight:400;
   }
-  .dot{align-self:flex-start;color:var(--line);font-size:1.1rem;line-height:2.1;padding:0 1px}
 
   /* ---------- message ---------- */
   section{position:relative}
@@ -222,6 +228,44 @@
   .close .sig{font-family:var(--serif);font-size:1.35rem;color:var(--gold-soft);opacity:.92;margin:0}
   .close .date{font-size:.66rem;letter-spacing:.3em;color:var(--cream-faint);margin:16px 0 0}
 
+  /* ---------- password gate ---------- */
+  .gate{
+    display:flex;align-items:center;gap:8px;justify-content:center;
+    margin:26px auto 0;max-width:300px;
+  }
+  .gate-input{
+    flex:1 1 auto;min-width:0;height:42px;padding:0 16px;
+    font-family:var(--sans);font-size:.9rem;font-weight:300;color:var(--cream);
+    text-align:center;letter-spacing:.04em;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,120,160,.22);border-radius:14px;
+    outline:none;transition:border-color .3s ease,background .3s ease;
+  }
+  .gate-input::placeholder{color:rgba(255,214,226,.34)}
+  .gate-input:focus{border-color:rgba(255,120,160,.52);background:rgba(255,255,255,.055)}
+  .gate-btn{
+    flex:0 0 auto;width:42px;height:42px;border-radius:14px;padding:0;
+    display:grid;place-items:center;cursor:pointer;
+    color:#1A0710;background:linear-gradient(160deg,#FFB3CB,#FF4E86);
+    border:0;box-shadow:0 10px 26px -14px rgba(255,78,134,.9);
+    transition:transform .25s ease,filter .25s ease;
+  }
+  .gate-btn:active{transform:scale(.95)}
+  .gate-btn svg{width:16px;height:16px;display:block}
+  .gate-msg{
+    margin:12px 0 0;text-align:center;font-size:.72rem;color:rgba(255,150,185,.0);
+    transition:color .35s ease;letter-spacing:.02em;
+  }
+  .gate-msg.on{color:rgba(255,150,185,.85)}
+  .gate.shake{animation:shake .45s cubic-bezier(.36,.07,.19,.97)}
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px)}
+    20%,80%{transform:translateX(3px)}
+    30%,50%,70%{transform:translateX(-5px)}
+    40%,60%{transform:translateX(5px)}
+  }
+  body.bday .gate,body.bday .gate-msg{display:none}
+
   /* ---------- floating hearts ---------- */
   .float{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
   .float b{
@@ -314,6 +358,14 @@
       </div>
     </div>
 
+    <div class="gate" id="gate">
+      <input class="gate-input" id="gatePass" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="كلمة السر" aria-label="كلمة السر">
+      <button class="gate-btn" id="gateBtn" type="button" aria-label="افتح">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M12 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+    <p class="gate-msg" id="gateMsg"></p>
+
     <div class="celebration" id="celebration">
       <p class="wish">عيد ميلاد سعيد</p>
       <p class="note">النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.</p>
@@ -365,6 +417,10 @@
 
 <script>
 (function () {
+  /* ===== PASSWORD: change the word between the quotes on the next line ===== */
+  var PASS = '2592026';
+  /* ======================================================================== */
+
   var TARGET = Date.parse('2026-12-31T00:00:00+02:00'); // end of Dec 30, Cairo
 
   var el = {
@@ -416,6 +472,30 @@
   if (!tick()) {
     var timer = setInterval(function () { if (tick()) clearInterval(timer); }, 1000);
   }
+
+  /* ---- password unlock ---- */
+  (function gate(){
+    var box = document.getElementById('gate');
+    var input = document.getElementById('gatePass');
+    var msg = document.getElementById('gateMsg');
+    if (!box || !input) return;
+    function attempt() {
+      var v = (input.value || '').trim().toLowerCase();
+      if (v && v === String(PASS).trim().toLowerCase()) {
+        msg.textContent = '';
+        msg.classList.remove('on');
+        celebrate();
+        return;
+      }
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      msg.textContent = v ? 'الكلمة مش مظبوطة، جرّبي تاني' : '';
+      msg.classList.toggle('on', !!v);
+    }
+    document.getElementById('gateBtn').addEventListener('click', attempt);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
+  })();
 
 
   /* ---- drifting hearts & sparkles ---- */
