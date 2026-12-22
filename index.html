@@ -383,6 +383,7 @@
     40%,60%{transform:translateX(5px)}
   }
   body.bday .gate,body.bday .gate-msg{display:none}
+  body.locked .gate,body.locked .gate-msg{display:none}
 
   body:not(.album) .photos{display:none}
   body.album .photos{animation:reveal 1.1s cubic-bezier(.16,.84,.3,1) .1s both}
@@ -747,7 +748,7 @@
     <div class="celebration" id="celebration">
       <p class="wish" data-i18n="wish">عيد ميلاد نور عيني ❣️</p>
       <p class="note" data-i18n="note">النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.</p>
-      <button class="letter-btn" id="letterBtn" type="button" data-i18n="letterBtn">افتحي الرسالة ❤️</button>
+      <button class="letter-btn" id="letterBtn" type="button" data-i18n="letterBtn">أشطر بنوتة عرفت كلمة السر 🥳</button>
     </div>
   </header>
 
@@ -843,7 +844,7 @@
     wish: { ar: 'عيد ميلاد نور عيني ❣️', en: 'Happy birthday, light of my eyes' },
     note: { ar: 'النهاردة يومك، وأنا مبسوط إني أول واحد يقولك كل سنة وأنتِ طيبة.',
             en: "Today is yours - and I'm glad I get to be the first to wish you a happy birthday." },
-    letterBtn: { ar: 'افتحي الرسالة ❤️', en: 'Open the letter ❤️' },
+    letterBtn: { ar: 'أشطر بنوتة عرفت كلمة السر 🥳', en: 'The cleverest girl who cracked the password 🥳' },
     photosHead: { ar: 'صورنا', en: 'Our photos' },
     editNote: { ar: 'الصور اللي تضيفها هنا بتتحفظ على الجهاز ده بس', en: 'Photos you add here stay on this device only' },
     clear: { ar: 'مسح', en: 'clear' },
@@ -1084,7 +1085,7 @@
     var input = document.getElementById('gatePass');
     var msg = document.getElementById('gateMsg');
     if (!box || !input) return;
-    if (!ASK_PASSWORD) { celebrate(); return; }
+    if (!ASK_PASSWORD) return; /* no password field: the countdown unlocks the page by itself */
     function attempt() {
       var v = (input.value || '').trim().toLowerCase();
       if (v && v === String(PASS).trim().toLowerCase()) {
