@@ -383,7 +383,6 @@
     40%,60%{transform:translateX(5px)}
   }
   body.bday .gate,body.bday .gate-msg{display:none}
-  body.locked .gate-msg{display:none}
 
   body:not(.album) .photos{display:none}
   body.album .photos{animation:reveal 1.1s cubic-bezier(.16,.84,.3,1) .1s both}
@@ -748,7 +747,7 @@
 <script>
 (function () {
   var TARGET = Date.parse('2027-01-01T00:00:00+02:00'); // 1 January 2027, 00:00 Cairo
-  var PRIVATE = 'g-23d819e1.html#k=Ag-uE8UJ7ZKhUqOZfuwBfIebLvLuufHI0XJb3rfVS80';
+  var PAYLOAD = 'g-a0c65e0f.html';
   var LANG = 'ar';
   var T = {
     name:      { ar: 'مورين', en: 'Mourin' },
@@ -758,7 +757,8 @@
     d: { ar: 'يوم', en: 'days' }, h: { ar: 'ساعة', en: 'hours' },
     m: { ar: 'دقيقة', en: 'minutes' }, s: { ar: 'ثانية', en: 'seconds' },
     gatePh: { ar: 'كلمة السر', en: 'Password' },
-    gateErr:{ ar: 'الكلمة مش مظبوطة، جرّبي تاني', en: 'That is not quite right - try again' }
+    gateErr:{ ar: 'الكلمة مش مظبوطة، جرّبي تاني', en: 'That is not quite right - try again' },
+    gateOk: { ar: 'تمام، كلمة السر صح. فاضل تستني نص الليل', en: 'Right, that is the password. All that is left is to wait for midnight' }
   };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -780,7 +780,8 @@
     var gp = document.getElementById('gatePass');
     if (gp) { gp.setAttribute('placeholder', T.gatePh[LANG]); gp.setAttribute('aria-label', T.gatePh[LANG]); }
     var gm = document.getElementById('gateMsg');
-    if (gm && gm.classList.contains('on')) gm.textContent = T.gateErr[LANG];
+    if (gm && gm.getAttribute('data-state') === 'ok') gm.textContent = T.gateOk[LANG];
+    else if (gm && gm.classList.contains('on')) gm.textContent = T.gateErr[LANG];
   }
 
   var el = {
@@ -798,16 +799,12 @@
     }
   }
 
-  var opened = false;
-  function unlock() {
-    if (opened) return;
-    opened = true;
-    location.replace(PRIVATE);
-  }
-
   function tick() {
     var diff = TARGET - Date.now();
-    if (diff <= 0) { unlock(); return true; }
+    if (diff <= 0) {
+      setUnit(el.d, 'd', 0); setUnit(el.h, 'h', 0); setUnit(el.m, 'm', 0); setUnit(el.s, 's', 0);
+      return true;
+    }
     var t = Math.floor(diff / 1000);
     setUnit(el.d, 'd', Math.floor(t / 86400));
     setUnit(el.h, 'h', Math.floor((t % 86400) / 3600));
@@ -828,30 +825,54 @@
   }
   applyLang(LANG);
 
-  /* ---- password gate: visible now, remembers the tab so midnight does not ask twice ---- */
-  var PASS = '2592026';
+  /* ---- password gate: the password is the only lock ---- */
+  var SALT = 'y/DOa2LEfDHjjnQU31rtmQ==';
+  var TOKEN = 'g2dsBb+9NQ==';
   (function gate(){
     var box = document.getElementById('gate');
     var input = document.getElementById('gatePass');
     var msg = document.getElementById('gateMsg');
     if (!box || !input) return;
-    function ok(){
-      try { sessionStorage.setItem('bday-ok', '1'); } catch (e) {}
-      box.style.display = 'none';
-      msg.textContent = '';
-      msg.classList.remove('on');
+    function d64(s){
+      var bin = atob(s), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
     }
-    var already = false;
-    try { already = sessionStorage.getItem('bday-ok') === '1'; } catch (e) {}
-    if (already) { ok(); return; }
-    function attempt(){
-      var v = (input.value || '').trim().toLowerCase();
-      if (v && v === String(PASS).trim().toLowerCase()) { ok(); return; }
+    function u64(u){
+      var s = '';
+      for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+      return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    var busy = false;
+    function fail(){
+      busy = false;
       box.classList.remove('shake');
       void box.offsetWidth;
       box.classList.add('shake');
-      msg.textContent = v ? T.gateErr[LANG] : '';
-      msg.classList.toggle('on', !!v);
+      msg.setAttribute('data-state', 'err');
+      msg.textContent = T.gateErr[LANG];
+      msg.classList.add('on');
+    }
+    function attempt(){
+      if (busy) return;
+      var v = (input.value || '').trim();
+      if (!v) { msg.textContent = ''; msg.classList.remove('on'); return; }
+      busy = true;
+      msg.textContent = '';
+      msg.classList.remove('on');
+      var enc = new TextEncoder();
+      crypto.subtle.importKey('raw', enc.encode(v), 'PBKDF2', false, ['deriveBits']).then(function(km){
+        return crypto.subtle.deriveBits({ name: 'PBKDF2', salt: d64(SALT), iterations: 150000, hash: 'SHA-256' }, km, 256);
+      }).then(function(bits){
+        var keyBytes = new Uint8Array(bits);
+        return crypto.subtle.importKey('raw', keyBytes, { name: 'AES-CTR' }, false, ['decrypt']).then(function(k){
+          return crypto.subtle.decrypt({ name: 'AES-CTR', counter: new Uint8Array(16), length: 64 }, k, d64(TOKEN)).then(function(buf){
+            var s = new TextDecoder().decode(buf);
+            if (s === 'bday-ok') { location.replace(PAYLOAD + '#k=' + u64(keyBytes)); }
+            else { fail(); }
+          });
+        });
+      }).catch(fail);
     }
     document.getElementById('gateBtn').addEventListener('click', attempt);
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') attempt(); });
